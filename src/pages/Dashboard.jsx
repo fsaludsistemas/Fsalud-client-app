@@ -83,6 +83,15 @@ const FACTOR_GROUPS = [
     ],
   },
   {
+    label: "Dirección académico-administrativa",
+    subfactors: [
+      {
+        label: "Dirección académico-administrativa",
+        keys: ["direccion_academico_administrativas"],
+      },
+    ],
+  },
+  {
     label: "Productividad académica",
     subfactors: [
       { label: "Productividad académica", keys: ["productividad", "productividad_academica"] },
