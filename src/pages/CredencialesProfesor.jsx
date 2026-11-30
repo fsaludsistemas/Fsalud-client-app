@@ -88,6 +88,7 @@ const emptyCredenciales = (profesorId) => ({
   historial_categoria: [],
   experiencia_calificada: { tiempo_parcial: [], hora_catedra: [] },
   productividad_academica: [],
+  direccion_academico_administrativas: [],
   premios_y_patentes: [],
   docencia_destacada: [],
   extension_destacada: [],
@@ -379,6 +380,50 @@ const FACTORES = [
     ],
   },
   {
+    key: "direccion_academico_administrativas",
+    label: "Dirección académico-administrativa",
+    idPrefix: "dir_acad",
+    accumulatedKey: ["acumulado", "total_con_tope"],
+    columns: [
+      { key: "evento_no", label: "Evento N.°" },
+      { key: "cargo", label: "Cargo" },
+      { key: "institucion_lugar", label: "Institución / lugar" },
+      { key: "fecha_inicio", label: "Fecha inicio", type: "date" },
+      { key: "fecha_fin", label: "Fecha fin", type: "date" },
+      { key: "meses_cumplidos", label: "Meses" },
+      { key: "puntos_anio", label: "Puntos por año" },
+      { key: "puntos", label: "Puntos" },
+      { key: "acumulado", label: "Acumulado" },
+    ],
+    fields: [
+      { name: "evento_no", label: "Evento N.°", type: "number" },
+      {
+        name: "cargo",
+        label: "Cargo",
+        type: "select",
+        options: [
+          "RECTOR", "VICERRECTOR", "SECRETARIO GENERAL", "DIRECTOR ADMINISTRATIVO GENERAL",
+          "DECANO", "DIRECTOR DE DIVISION", "JEFE DE DIVISION", "JEFE DE OFICINA",
+          "DIRECTOR DE INVESTIGACION", "DIRECTOR DE EXTENSION", "DIRECTOR DE PROGRAMA CURRICULAR",
+          "VICEDECANO", "DIRECTOR ADMINISTRATIVO DE SEDE", "DIRECTOR ADMINISTRATIVO DE SECCIONAL",
+          "DIRECTOR DE DEPARTAMENTO", "DIRECTOR DE ESCUELA", "DIRECTOR DE INSTITUTO", "DIRECTOR DE CENTRO",
+        ],
+        required: true,
+      },
+      { name: "concepto", label: "Concepto", required: true },
+      { name: "institucion_lugar", label: "Institución / lugar", required: true },
+      { name: "fecha_inicio", label: "Fecha inicio", type: "date", required: true },
+      { name: "fecha_fin", label: "Fecha fin", type: "date", required: true },
+      {
+        name: "dedicacion",
+        label: "Dedicación",
+        type: "select",
+        options: ["T.C.", "M.T.", "H.C."],
+        required: true,
+      },
+    ],
+  },
+  {
     key: "productividad",
     label: "Productividad académica",
     idPrefix: "prod",
@@ -520,6 +565,7 @@ const STORAGE_FACTOR_BY_KEY = {
   categoria: "historial_categoria",
   exp_tiempo_parcial: "experiencia_calificada",
   exp_hora_catedra: "experiencia_calificada",
+  direccion_academico_administrativas: "direccion_academico_administrativas",
   productividad: "productividad_academica",
   premios_patentes: "premios_y_patentes",
   docencia: "docencia_destacada",
@@ -552,6 +598,10 @@ const FACTOR_GROUPS = [
     keys: ["exp_tiempo_parcial", "exp_hora_catedra"],
   },
   {
+    label: "Dirección académico-administrativa",
+    keys: ["direccion_academico_administrativas"],
+  },
+  {
     label: "Productividad académica",
     keys: ["productividad", "premios_patentes", "docencia", "extension"],
   },
@@ -572,6 +622,8 @@ const getItems = (credenciales, factorKey) => {
       return credenciales.experiencia_calificada?.tiempo_parcial || [];
     case "exp_hora_catedra":
       return credenciales.experiencia_calificada?.hora_catedra || [];
+    case "direccion_academico_administrativas":
+      return credenciales.direccion_academico_administrativas || [];
     case "productividad":
       return credenciales.productividad_academica || [];
     case "premios_patentes":
@@ -620,6 +672,8 @@ const buildPayloadForFactor = (credenciales, factorKey, items) => {
           hora_catedra: items,
         },
       };
+    case "direccion_academico_administrativas":
+      return { direccion_academico_administrativas: items };
     case "productividad":
       return { productividad_academica: items };
     case "premios_patentes":
@@ -725,6 +779,8 @@ const buildEventFactorPayload = (factorKey, item) => {
       return { experiencia_calificada: { tiempo_parcial: [factorItem] } };
     case "exp_hora_catedra":
       return { experiencia_calificada: { hora_catedra: [factorItem] } };
+    case "direccion_academico_administrativas":
+      return { direccion_academico_administrativas: [factorItem] };
     case "productividad":
       return { productividad_academica: [factorItem] };
     case "premios_patentes":
@@ -808,6 +864,7 @@ const EVENT_SCORE_FACTORS = [
   { key: "titulos_universitarios", label: "Títulos" },
   { key: "categoria", label: "Categoría" },
   { key: "experiencia_calificada", label: "Experiencia" },
+  { key: "direccion_academico_administrativas", label: "Dirección académico-administrativa" },
   { key: "productividad_academica", label: "Productividad" },
 ];
 
@@ -816,6 +873,7 @@ const getEventFactorItems = (credenciales, key, eventNumber) => {
     titulos_universitarios: ["titulos_pregrado", "titulos_posgrado"],
     categoria: ["categoria"],
     experiencia_calificada: ["exp_tiempo_parcial", "exp_hora_catedra"],
+    direccion_academico_administrativas: ["direccion_academico_administrativas"],
     productividad_academica: ["productividad"],
   };
   return (sources[key] || [])
@@ -828,6 +886,7 @@ const getEventFactorDetails = (credenciales, key, eventNumber) => {
     titulos_universitarios: "evento_no",
     categoria: "inclusion_no",
     experiencia_calificada: "inclusion_no",
+    direccion_academico_administrativas: "evento_no",
     productividad_academica: "inclusion_no",
     premios_y_patentes: "evento_no",
     docencia_destacada: "evento_no",
