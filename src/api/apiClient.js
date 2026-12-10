@@ -136,6 +136,12 @@ export const getPeriodos = async () => {
   });
 };
 
+export const createPeriodo = async (data) => {
+  const response = await apiClient.post("/periodos", data);
+  invalidateGetCache("periodos");
+  return response.data;
+};
+
 // Docente Periodos API services
 export const getDocentePeriodos = async () => {
   return cachedGet("docente-periodos", async () => {
