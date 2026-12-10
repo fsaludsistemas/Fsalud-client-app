@@ -35,6 +35,7 @@ import { BarChart, PieChart } from "@mui/x-charts";
 import CorporateFareIcon from "@mui/icons-material/CorporateFare";
 import PeopleIcon from "@mui/icons-material/People";
 import RefreshIcon from "@mui/icons-material/Refresh";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 
 const ALL = "TODOS";
 const CLASSES = {
@@ -418,6 +419,16 @@ const Dashboard = () => {
           {["SISTEMAS", "ADMINISTRADOR"].includes(user?.permiso) && (
             <Button variant="outlined" color="secondary" startIcon={<PeopleIcon />} onClick={() => navigate("/usuarios")}>
               Gestionar Usuarios
+            </Button>
+          )}
+          {user?.permiso === "SISTEMAS" && (
+            <Button
+              variant="outlined"
+              color="primary"
+              startIcon={<CalendarMonthIcon />}
+              onClick={() => navigate("/periodos")}
+            >
+              Gestionar Periodos
             </Button>
           )}
           {user?.permiso === "SISTEMAS" && (
